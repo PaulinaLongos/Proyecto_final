@@ -3,11 +3,11 @@
        log:  C:\Users\TEST\Documents\FUNDAMENTOS-PROGRAMACION\Proyecto_final\output/
 > modelo_hito2.log
   log type:  text
- opened on:  25 Nov 2026, 23:30:54
+ opened on:  28 Nov 2026, 22:17:07
 
 . 
-. import delimited "data/processed/datos_limpios.csv", clear
-(encoding automatically selected: ISO-8859-1)
+. import delimited "data/processed/datos_limpios.csv", clear varnames(1) encoding("u
+> tf-8")
 (5 vars, 129 obs)
 
 . 
@@ -70,10 +70,79 @@ Sorted by:
 . * Constante (0,68): representa el cambio promedio del dólar cuando el precio del c
 > obre no cambia.
 . 
+. * Tabla de resultados 
+. capture which esttab
+
+. if _rc != 0 {
+.     ssc install estout
+. }
+
+. capture mkdir "output"
+
+. capture mkdir "output/tablas"
+
+. 
+. label variable var_cobre "Variación mensual del cobre"
+
+. label variable var_dolar "Variación mensual del dólar"
+
+. 
+. regress var_dolar var_cobre
+
+      Source |       SS           df       MS      Number of obs   =       129
+-------------+----------------------------------   F(1, 127)       =     82.88
+       Model |  404.474687         1  404.474687   Prob > F        =    0.0000
+    Residual |  619.791751       127  4.88025001   R-squared       =    0.3949
+-------------+----------------------------------   Adj R-squared   =    0.3901
+       Total |  1024.26644       128  8.00208155   Root MSE        =    2.2091
+
+------------------------------------------------------------------------------
+   var_dolar | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   var_cobre |  -.3886426     .04269    -9.10   0.000    -.4731184   -.3041669
+       _cons |   .6758466   .1993459     3.39   0.001     .2813769    1.070316
+------------------------------------------------------------------------------
+
+. estimates store m1
+
+. 
+. esttab m1 using "output/tablas/modelo_principal.tex", replace se label b(%9.3f) //
+> /
+>     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
+(output written to output/tablas/modelo_principal.tex)
+
+. 
+. * Robustez: sin julio de 2022
+. regress var_dolar var_cobre if fecha != "2022-07-01"
+
+      Source |       SS           df       MS      Number of obs   =       128
+-------------+----------------------------------   F(1, 126)       =     63.56
+       Model |  303.244081         1  303.244081   Prob > F        =    0.0000
+    Residual |  601.148107       126  4.77101672   R-squared       =    0.3353
+-------------+----------------------------------   Adj R-squared   =    0.3300
+       Total |  904.392188       127  7.12119833   Root MSE        =    2.1843
+
+------------------------------------------------------------------------------
+   var_dolar | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   var_cobre |  -.3582042   .0449304    -7.97   0.000    -.4471201   -.2692883
+       _cons |   .6089385   .1999874     3.04   0.003     .2131694    1.004708
+------------------------------------------------------------------------------
+
+. estimates store m2
+
+. 
+. esttab m1 m2 using "output/tablas/modelo_robustez.tex", replace se label b(%9.3f) 
+> ///
+>     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
+(file output/tablas/modelo_robustez.tex not found)
+(output written to output/tablas/modelo_robustez.tex)
+
+.         
 . log close
       name:  <unnamed>
        log:  C:\Users\TEST\Documents\FUNDAMENTOS-PROGRAMACION\Proyecto_final\output/
 > modelo_hito2.log
   log type:  text
- closed on:  25 Nov 2026, 23:30:55
+ closed on:  28 Nov 2026, 22:17:08
 ------------------------------------------------------------------------------------
