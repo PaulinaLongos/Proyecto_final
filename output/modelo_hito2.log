@@ -3,7 +3,7 @@
        log:  C:\Users\TEST\Documents\FUNDAMENTOS-PROGRAMACION\Proyecto_final\output/
 > modelo_hito2.log
   log type:  text
- opened on:  28 Nov 2026, 22:17:07
+ opened on:  30 Nov 2026, 19:54:01
 
 . 
 . import delimited "data/processed/datos_limpios.csv", clear varnames(1) encoding("u
@@ -106,8 +106,10 @@ Sorted by:
 . estimates store m1
 
 . 
-. esttab m1 using "output/tablas/modelo_principal.tex", replace se label b(%9.3f) //
-> /
+. esttab m1 using "output/tablas/modelo_principal.tex", ///
+>     replace booktabs label se b(3) se(3) ///
+>     nomtitles nonotes ///
+>     star(* 0.10 ** 0.05 *** 0.01) ///
 >     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
 (output written to output/tablas/modelo_principal.tex)
 
@@ -132,10 +134,11 @@ Sorted by:
 . estimates store m2
 
 . 
-. esttab m1 m2 using "output/tablas/modelo_robustez.tex", replace se label b(%9.3f) 
-> ///
+. esttab m1 m2 using "output/tablas/modelo_robustez.tex", ///
+>     replace booktabs label se b(3) se(3) ///
+>     nomtitles nonotes ///
+>     star(* 0.10 ** 0.05 *** 0.01) ///
 >     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
-(file output/tablas/modelo_robustez.tex not found)
 (output written to output/tablas/modelo_robustez.tex)
 
 .         
@@ -144,5 +147,5 @@ Sorted by:
        log:  C:\Users\TEST\Documents\FUNDAMENTOS-PROGRAMACION\Proyecto_final\output/
 > modelo_hito2.log
   log type:  text
- closed on:  28 Nov 2026, 22:17:08
+ closed on:  30 Nov 2026, 19:54:02
 ------------------------------------------------------------------------------------

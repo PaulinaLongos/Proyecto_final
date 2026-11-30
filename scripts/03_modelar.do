@@ -40,14 +40,20 @@ label variable var_dolar "Variación mensual del dólar"
 regress var_dolar var_cobre
 estimates store m1
 
-esttab m1 using "output/tablas/modelo_principal.tex", replace se label b(%9.3f) ///
+esttab m1 using "output/tablas/modelo_principal.tex", ///
+    replace booktabs label se b(3) se(3) ///
+    nomtitles nonotes ///
+    star(* 0.10 ** 0.05 *** 0.01) ///
     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
 
 * Robustez: sin julio de 2022
 regress var_dolar var_cobre if fecha != "2022-07-01"
 estimates store m2
 
-esttab m1 m2 using "output/tablas/modelo_robustez.tex", replace se label b(%9.3f) ///
+esttab m1 m2 using "output/tablas/modelo_robustez.tex", ///
+    replace booktabs label se b(3) se(3) ///
+    nomtitles nonotes ///
+    star(* 0.10 ** 0.05 *** 0.01) ///
     stats(N r2, labels("Observaciones" "R2") fmt(%9.0f %5.3f))
 	
 log close

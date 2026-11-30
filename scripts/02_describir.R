@@ -27,6 +27,7 @@ f1 <- ggplot(datos, aes(x = var_cobre, y = var_dolar)) +
 f1
 
 ggsave("output/figuras/f1_dispersion.png", f1, width = 7, height = 5, dpi = 300)
+ggsave("output/figuras/f1_dispersion.pdf", f1, width = 7, height = 5)
 
 # Figura 2: Variaciones mensuales del cobre y del dólar en el tiempo
 f2 <- ggplot(datos, aes(x = fecha)) +
@@ -44,4 +45,5 @@ f2 <- ggplot(datos, aes(x = fecha)) +
 f2
 
 ggsave("output/figuras/f2_series.png", f2, width = 8, height = 5, dpi = 300)
+ggsave("output/figuras/f2_series.pdf", f2, width = 8, height = 5)
 

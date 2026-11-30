@@ -1,20 +1,17 @@
 {
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{l*{2}{c}}
-\hline\hline
-                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
-                    &\multicolumn{1}{c}{Variación mensual del dólar}&\multicolumn{1}{c}{Variación mensual del dólar}\\
-\hline
+\toprule
+                    &\multicolumn{1}{c}{(1)}         &\multicolumn{1}{c}{(2)}         \\
+\midrule
 Variación mensual del cobre&      -0.389\sym{***}&      -0.358\sym{***}\\
                     &     (0.043)         &     (0.045)         \\
-[1em]
-Constant            &       0.676\sym{***}&       0.609\sym{**} \\
+\addlinespace
+Constant            &       0.676\sym{***}&       0.609\sym{***}\\
                     &     (0.199)         &     (0.200)         \\
-\hline
+\midrule
 Observaciones       &         129         &         128         \\
 R2                  &       0.395         &       0.335         \\
-\hline\hline
-\multicolumn{3}{l}{\footnotesize Standard errors in parentheses}\\
-\multicolumn{3}{l}{\footnotesize \sym{*} \(p<0.05\), \sym{**} \(p<0.01\), \sym{***} \(p<0.001\)}\\
+\bottomrule
 \end{tabular}
 }
