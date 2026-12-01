@@ -1,0 +1,212 @@
+% =============================================================================
+% PLANTILLA DEL INFORME DEL PROYECTO FINAL
+% Fundamentos de Programación para Análisis Económico · UdeC-EAN
+%
+% Cómo usarla en Overleaf:
+%   New Project → Upload Project → sube el .zip completo (con figuras/ y tablas/).
+%   Compila con el botón Recompile (compilador: pdfLaTeX).
+%
+% El contenido de ejemplo (retorno a la educación con la CASEN del curso) está
+% para que veas cómo se usa cada pieza. Reemplázalo por tu proyecto.
+% Todo lo que empieza con % es un comentario: no aparece en el PDF.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% PREÁMBULO: la configuración del documento (nada de esto se imprime)
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}                          % tildes y ñ correctas en el PDF
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}  % español; "Tabla" en vez de "Cuadro"
+\usepackage{lmodern}                              % tipografía
+\usepackage[margin=2.5cm]{geometry}               % márgenes
+\usepackage{setspace}                             % interlineado
+\onehalfspacing
+\usepackage{amsmath}                              % ecuaciones
+\usepackage{graphicx}                             % figuras: \includegraphics
+\usepackage{booktabs}                             % tablas: \toprule, \midrule, \bottomrule
+\usepackage{float}                                % [H]: la figura queda donde la pones
+\usepackage[hidelinks]{hyperref}                  % referencias cruzadas con enlace (va al final)
+
+\title{Cuando el cobre sube, el dólar tiende a bajar: evidencia mensual para Chile, 2016--2026}
+\author{Paulina Longos Ulloa}
+\date{Fundamentos de Programación para Análisis Económico\\
+      Universidad de Concepción · Diciembre de 2026}
+
+% -----------------------------------------------------------------------------
+% CUERPO: lo que se imprime
+% -----------------------------------------------------------------------------
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este informe estima cuánto se asocia la variación porcentual mensual del precio
+del cobre con la variación porcentual mensual del dólar observado en Chile, esto con
+series mensuales del Banco Central de Chile entre enero de 2016 y octubre de
+2026 (129 variaciones mensuales), se estima una regresión lineal simple por
+mínimos cuadrados ordinarios. Un alza de 1\,\% del cobre se asocia con una baja
+de 0,39 puntos porcentuales del dólar en el mismo mes, unos 3 pesos, y el
+resultado se mantiene al excluir julio de 2022. La relación es una asociación y
+no un efecto causal.
+\end{abstract}
+
+% -----------------------------------------------------------------------------
+\section{Introducción}
+\label{sec:intro}
+
+Chile es el mayor productor de cobre del mundo y el cobre es su principal
+producto de exportación, por eso es habitual pensar que el precio del cobre y el
+dólar se mueven en direcciones opuestas: cuando el precio del cobre sube,
+ingresan más dólares al país y el dólar tiende a bajar. Conocer qué tan fuerte es
+esa relación importa para empresas que importan o exportan, para quienes tienen
+deudas o ahorros en dólares y para quienes analizan la economía del país.
+
+Este informe busca responder: ¿Cuánto se asocia una variación porcentual mensual
+del precio del cobre con la variación porcentual mensual del dólar observado en
+Chile, entre enero de 2016 y octubre de 2026? La Sección~\ref{sec:resultados}
+muestra que un alza de 1\,\% del cobre se asocia con una baja de 0,39 puntos
+porcentuales del dólar en el mismo mes, lo que equivale a unos 3 pesos. Se trata
+de una asociación y no de un efecto causal.
+
+El informe sigue este orden: la Sección~\ref{sec:datos} describe los datos, la
+Sección~\ref{sec:metodo} presenta el modelo, la Sección~\ref{sec:resultados}
+muestra los resultados y la Sección~\ref{sec:conclusion} concluye y plantea las
+limitaciones.
+
+% -----------------------------------------------------------------------------
+\section{Datos}
+\label{sec:datos}
+
+Los datos provienen del Banco Central de Chile, a través de su Base de Datos
+Estadísticos (BDE). Se usan dos series mensuales: el precio del cobre refinado
+BML, expresado en dólares por libra, y el dólar observado, expresado en pesos
+chilenos por dólar. Ambas cubren desde enero de 2016 hasta octubre de 2026 y
+tienen 130 meses cada una.
+
+A partir de cada serie se calculó la variación porcentual respecto del mes
+anterior. Como el primer mes no tiene un mes previo con el cual compararse, el
+análisis usa 129 observaciones, desde febrero de 2016 hasta octubre de 2026.
+Las variables son:
+
+\begin{itemize}
+  \item \textbf{Variación del cobre} (\texttt{var\_cobre}): variación porcentual
+        mensual del precio del cobre refinado BML.
+  \item \textbf{Variación del dólar} (\texttt{var\_dolar}): variación porcentual
+        mensual del dólar observado.
+\end{itemize}
+
+Durante la limpieza se revisó que no hubiera valores faltantes ni fechas
+duplicadas en ninguna de las dos series, por lo que no se eliminó ninguna fila.
+Se mantuvieron los meses con variaciones extremas y como prueba de robustez se
+estimó también el modelo sin julio de 2022 (Sección~\ref{sec:resultados}).
+
+% -----------------------------------------------------------------------------
+\section{Metodología}
+\label{sec:metodo}
+
+Para responder la pregunta se estima con un modelo de regresión lineal simple por
+mínimos cuadrados ordinarios (MCO):
+\begin{equation}
+  \text{var\_dolar}_t = \beta_0 + \beta_1\,\text{var\_cobre}_t + \varepsilon_t
+  \label{eq:modelo}
+\end{equation}
+donde $t$ indica el mes, \texttt{var\_dolar} es la variación porcentual mensual
+del dólar observado y \texttt{var\_cobre} es la variación porcentual mensual del
+precio del cobre. El coeficiente $\beta_1$ mide cuántos puntos porcentuales
+cambia en promedio la variación mensual del dólar cuando la variación mensual
+del cobre es un punto porcentual mayor. La constante $\beta_0$ es la variación
+promedio del dólar en un mes en que el cobre no varía y $\varepsilon_t$ recoge
+todo lo que el modelo no explica.
+
+La ecuación~\eqref{eq:modelo} describe una asociación estadística y no
+identifica un efecto causal: otros factores como la situación de la economía
+mundial pueden mover a la vez el precio del cobre y el dólar. Como prueba de
+robustez, el mismo modelo se estima también sin julio de 2022. El modelo se
+estimó en Stata y las figuras se elaboraron en R.
+
+% -----------------------------------------------------------------------------
+\section{Resultados}
+\label{sec:resultados}
+
+La Figura~\ref{fig:dispersion} muestra que los meses en que el precio del cobre
+sube tienden a coincidir con meses en que el dólar baja.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figuras/f1_dispersion.pdf}
+  \caption{Variación mensual del dólar observado según la variación mensual del
+           precio del cobre, con recta de regresión MCO. Fuente: Banco Central
+           de Chile, BDE. Febrero de 2016 a octubre de 2026 (129 meses).}
+  \label{fig:dispersion}
+\end{figure}
+
+La Tabla~\ref{tab:modelos} presenta la estimación del modelo
+\eqref{eq:modelo}. El coeficiente de \texttt{var\_cobre} es $-0{,}389$: en
+promedio, en los meses en que el cobre sube 1\,\%, el dólar tiende a bajar
+$0{,}39$ puntos porcentuales ese mismo mes. El intervalo de confianza al 95\,\%
+va de $-0{,}47$ a $-0{,}30$, por lo que no incluye el cero. El $R^2$ de $0{,}395$
+indica que la variación del cobre se asocia con cerca del 39\,\% de la
+variación mensual del dólar, y que el resto se asocia con otros factores.
+
+Con el dólar cerca de 793 pesos, un promedio del período, esta asociación
+equivale a unos 3 pesos menos por cada 1\,\% de alza del cobre. En un mes con un
+alza del cobre de 10\,\%, el dólar bajaría aproximadamente 31 pesos.
+
+\begin{table}[H]
+  \centering
+  \caption{Variación mensual del dólar y del cobre: estimación por MCO. Variable
+           dependiente: variación porcentual mensual del dólar observado.
+           Errores estándar entre paréntesis. * $p<0{,}10$, ** $p<0{,}05$,
+           *** $p<0{,}01$.}
+  \label{tab:modelos}
+  \input{tablas/modelo_principal.tex}
+\end{table}
+
+Como prueba de robustez, la Tabla~\ref{tab:robustez} compara el modelo completo
+(columna 1) con el mismo modelo sin julio de 2022 (columna 2). Sin ese mes, el
+coeficiente es $-0{,}358$, algo menor en magnitud, pero con el mismo signo y
+también significativo, y el $R^2$ baja a $0{,}335$. Por lo tanto, el resultado no
+depende de ese mes en particular.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustez: modelo completo (1) y sin julio de 2022 (2). Variable
+           dependiente: variación porcentual mensual del dólar observado.
+           Errores estándar entre paréntesis. * $p<0{,}10$, ** $p<0{,}05$,
+           *** $p<0{,}01$.}
+  \label{tab:robustez}
+  \input{tablas/modelo_robustez.tex}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Conclusión}
+\label{sec:conclusion}
+
+Este informe preguntó cuánto se asocia una variación porcentual mensual del
+precio del cobre con la variación porcentual mensual del dólar observado en
+Chile. Entre febrero de 2016 y octubre de 2026, un alza de 1\,\% del cobre se
+asocia con una baja de 0,39 puntos porcentuales del dólar en el mismo mes, lo
+que equivale a unos 3 pesos con el dólar cerca de 793 pesos,la asociación es
+estadísticamente significativa, se mantiene al excluir julio de 2022
+($-0{,}36$ puntos porcentuales) y la variación del cobre se asocia con cerca del
+39\,\% de la variación mensual del dólar.
+
+Estos resultados tienen limitaciones, se trata de una asociación y no de un
+efecto causal: el modelo no incluye otros factores que pueden mover a la vez el
+cobre y el dólar, como el valor global del dólar estadounidense, las tasas de
+interés o la situación de la economía mundial, además el modelo mide la relación
+dentro del mismo mes, sin rezagos, y supone que es lineal.
+
+% -----------------------------------------------------------------------------
+\section*{Declaración de autoría humana y uso de tecnologías digitales emergentes}
+% \section* (con asterisco): sección sin número.
+
+\begin{itemize}
+  \item Integrantes y responsabilidades: Paulina Longos Ulloa (Realización y desarrollo de todo el proyecto final)
+  \item Herramienta(s) de IA utilizada(s): Claude 
+  \item Para qué se usaron: Para redacción de interpretaciones, verificación y consultas de códigos, revisión de cumplimientos de pauta. 
+  \item Qué hizo el equipo: Elección de pregunta y datos, busquéda de datos utilizados, desarrollo de scripts en Stata y R, interpretación de los datos obtenidos. 
+\end{itemize}
+
+\end{document}
