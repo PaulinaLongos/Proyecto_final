@@ -1,0 +1,119 @@
+---
+# =============================================================================
+# PLANTILLA DE LA PRESENTACIÓN DEL PROYECTO FINAL (Quarto · revealjs)
+# Fundamentos de Programación para Análisis Económico · UdeC-EAN
+#
+# Este archivo va en la RAÍZ de tu proyecto (junto a data/, scripts/, output/).
+# Se renderiza con el botón Render de RStudio (Ctrl/Cmd + Shift + K).
+# Antes de renderizar, corre tus scripts: la presentación LEE lo que ellos
+# producen (output/figuras, output/tablas, data/processed); no limpia datos.
+#
+# El contenido de ejemplo (retorno a la educación) se reemplaza por tu proyecto.
+# =============================================================================
+title: "Cuando el cobre sube, el dólar tiende a bajar"
+subtitle: "Proyecto final · Fundamentos de Programación para Análisis Económico"
+author: "Paulina Longos"
+date: "2026-12-03"
+lang: es
+format:
+  revealjs:
+    theme: solarized            # otros: default, serif, sky, moon, dark...
+    slide-number: true       # número de slide abajo a la derecha
+    embed-resources: true    # UN SOLO .html con todo adentro: es lo que se entrega
+    footer: "Proyecto final · FPPE 2026"
+execute:
+  echo: false                # no mostrar el código en las slides
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(dplyr)
+library(ggplot2)
+library(modelsummary)
+
+datos <- read.csv("data/processed/datos_limpios.csv")
+
+m1 <- lm(var_dolar ~ var_cobre, data = datos)
+m2 <- lm(var_dolar ~ var_cobre, data = filter(datos, fecha != "2022-07-01"))
+```
+
+## La pregunta
+
+¿Cuánto se asocia una variación porcentual mensual del **precio del cobre** con
+la variación mensual del **dólar observado** en Chile?
+
+::: {.incremental}
+- Chile es el mayor productor de cobre del mundo
+- Se suele pensar que, si el cobre sube el dólar baja
+:::
+
+::: {.notes}
+Presentar la pregunta y por qué importa. Cerrar diciendo que se mide con datos mensuales.
+:::
+
+## Los datos {.smaller}
+
+:::: {.columns}
+
+::: {.column width="40%"}
+- **Fuente:** Banco Central de Chile, BDE
+- **Series:** Cobre refinado BML (dólares por libra) y dólar observado (pesos por dólar)
+- **Período:** Enero 2016 a octubre 2026, mensual
+- **Observaciones:** `r nrow(datos)` variaciones mensuales
+:::
+
+::: {.column width="60%"}
+![](output/figuras/f2_series.png){fig-align="center"}
+:::
+
+::::
+
+::: {.notes}
+Las variaciones parten en febrero de 2016. No se eliminó ningún mes.
+:::
+
+## Los meses en que sube el cobre, el dólar tiende a bajar
+
+![](output/figuras/f1_dispersion.png){fig-align="center" width="70%"}
+
+::: {.notes}0
+Cada punto es un mes. La recta baja: asociación negativa.
+:::
+
+## Por cada 1 % de alza del cobre, el dólar baja 0,39 puntos {.smaller}
+
+```{r}
+modelsummary(
+  list("(1) Completo" = m1, "(2) Sin julio 2022" = m2),
+  coef_rename = c("(Intercept)" = "Constante", var_cobre = "Variación del cobre"),
+  gof_map = data.frame(raw   = c("nobs", "r.squared"),
+                       clean = c("Observaciones", "R²"),
+                       fmt   = c(0, 3)),
+  stars = c("*" = 0.10, "**" = 0.05, "***" = 0.01)) |>
+  tinytable::style_tt(fontsize = 0.85)
+```
+
+::: {.notes}
+Con el dólar cerca de 793 pesos, son unos 3 pesos por cada 1 % del cobre.
+Sin julio de 2022 el resultado se mantiene (-0,36).
+:::
+
+## Conclusión
+
+- Un alza de 1 % del cobre se asocia con una baja de 0,39 puntos porcentuales del dólar, unos 3 pesos
+- El resultado se mantiene al excluir julio de 2022
+- **Limitación:** es una asociación, no causalidad; no controla otros factores (dólar global, tasas de interés)
+
+::: {.notes}
+Volver a la pregunta de la primera slide.
+:::
+
+## {background-color="#8B6B4A"}
+
+::: {style="text-align:center; margin-top:2em; color:white;"}
+### Gracias {style="color:white;"}
+
+Preguntas 
+:::
